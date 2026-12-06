@@ -1,0 +1,51 @@
+# A robots.txt group is self-contained: a crawler obeys the one group that
+# matches it and ignores every other, so each named agent below repeats the
+# Disallow rather than inheriting it from `*`. Without that, GPTBot and the
+# rest were free to crawl /organizers while ordinary crawlers were not.
+#
+# The path has no trailing slash on purpose. Rules are prefix matches, so
+# `/organizers` covers both the bare path and everything under it; with the
+# slash, the bare `/organizers` was uncovered — and it answers 200 with the
+# generic SPA shell (the organizer panel is a separate app behind the same
+# path), i.e. an indexable page with no content and no robots meta.
+
+User-agent: *
+Allow: /
+Disallow: /organizers
+Content-Signal: ai-train=yes, search=yes, ai-input=yes
+
+User-agent: GPTBot
+Allow: /
+Disallow: /organizers
+Content-Signal: ai-train=yes, search=yes, ai-input=yes
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /organizers
+Content-Signal: ai-train=yes, search=yes, ai-input=yes
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /organizers
+Content-Signal: ai-train=yes, search=yes, ai-input=yes
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /organizers
+Content-Signal: ai-train=yes, search=yes, ai-input=yes
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /organizers
+Content-Signal: ai-train=yes, search=yes, ai-input=yes
+
+User-agent: DeepSeekBot
+Allow: /
+Disallow: /organizers
+Content-Signal: ai-train=yes, search=yes, ai-input=yes
+
+# The first sitemap is the API's index (communities, events, profiles, posts,
+# static pages). The blog is built by kommunity-landing from files in that
+# repo and publishes its own.
+Sitemap: https://media.kommunity.com/sitemaps/sitemap.xml
+Sitemap: https://kommunity.com/blog/sitemap.xml

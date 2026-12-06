@@ -1,0 +1,36 @@
+User-Agent: *
+Allow: /
+Disallow: /api/
+Disallow: /console
+Disallow: /dashboard
+Disallow: /profile
+Disallow: /onboarding
+Disallow: /verify-email
+Disallow: /forgot-password
+
+User-Agent: GPTBot
+User-Agent: OAI-SearchBot
+User-Agent: ChatGPT-User
+User-Agent: ClaudeBot
+User-Agent: Claude-User
+User-Agent: Claude-SearchBot
+User-Agent: PerplexityBot
+User-Agent: Perplexity-User
+User-Agent: Google-Extended
+User-Agent: Applebot-Extended
+User-Agent: Amazonbot
+User-Agent: meta-externalagent
+User-Agent: MistralAI-User
+User-Agent: DuckAssistBot
+User-Agent: CCBot
+Allow: /
+Disallow: /api/
+Disallow: /console
+Disallow: /dashboard
+Disallow: /profile
+Disallow: /onboarding
+Disallow: /verify-email
+Disallow: /forgot-password
+
+Host: https://reskilll.com
+Sitemap: https://reskilll.com/sitemap.xml

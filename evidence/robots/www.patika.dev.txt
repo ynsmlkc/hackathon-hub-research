@@ -1,0 +1,47 @@
+User-Agent: *
+Allow: /
+Disallow: /api/
+Disallow: /ai-okuryazarlik-testi/sonuc
+
+User-Agent: GPTBot
+Allow: /
+Disallow: /api/
+Disallow: /ai-okuryazarlik-testi/sonuc
+
+User-Agent: OAI-SearchBot
+Allow: /
+Disallow: /api/
+Disallow: /ai-okuryazarlik-testi/sonuc
+
+User-Agent: ChatGPT-User
+Allow: /
+Disallow: /api/
+Disallow: /ai-okuryazarlik-testi/sonuc
+
+User-Agent: PerplexityBot
+Allow: /
+Disallow: /api/
+Disallow: /ai-okuryazarlik-testi/sonuc
+
+User-Agent: ClaudeBot
+Allow: /
+Disallow: /api/
+Disallow: /ai-okuryazarlik-testi/sonuc
+
+User-Agent: Google-Extended
+Allow: /
+Disallow: /api/
+Disallow: /ai-okuryazarlik-testi/sonuc
+
+User-Agent: Applebot-Extended
+Allow: /
+Disallow: /api/
+Disallow: /ai-okuryazarlik-testi/sonuc
+
+User-Agent: Bingbot
+Allow: /
+Disallow: /api/
+Disallow: /ai-okuryazarlik-testi/sonuc
+
+Host: https://www.patika.dev
+Sitemap: https://www.patika.dev/sitemap.xml

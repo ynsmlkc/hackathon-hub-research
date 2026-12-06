@@ -1,0 +1,66 @@
+{
+ "Devpost": {
+  "url": "https://info.devpost.com/terms",
+  "hits": [
+   "Uses manual or automated software, devices, scripts robots, or other means or processes to access, “scrape,” “crawl” or “spider” the Site, User Content (including User Profiles and Team Pages), or any related data or information;",
+   "You may not use any manual or automated vote process or methods, or multiple e-mail addresses, to circumvent the one-vote limit per person per Submission.",
+   "The Poster may also disqualify a Maker, if the Maker receives multiple or irregular votes from the same user or users, receives votes in a manner that indicates manual, automated or other vote manipulation, or attempts to compensate voters.",
+   "By posting Hackathon Content on the Site, Posters grant to Devpost a non-exclusive, worldwide, royalty-free license to use, distribute, display and reproduce the Hackathon Content in order to perform the Service."
+  ]
+ },
+ "Devfolio": {
+  "url": "https://devfolio.co/terms-of-use",
+  "hits": []
+ },
+ "Luma": {
+  "url": "https://luma.com/terms",
+  "hits": [
+   "You may not reproduce, republish, distribute, display, perform, transmit, sell, or otherwise use any Site Content without our express written permission, except when such actions occur in connection with bona fide uses of the Service through our publicly supported interfaces.",
+   "In this regard, users are prohibited from downloading, republication, retransmission, reproduction, or other use of any image (and other similar content) as a stand-alone file.",
+   "You hereby assign such Submissions to us without compensation (or the expectation of compensation), and agree that we may disclose, reproduce, republish, modify, distribute, display, perform, transmit, sell, or otherwise use your Submissions for commercial or non-commercial purposes with no compensation to you.",
+   "For any Submissions that cannot be legally assigned to us, you hereby grant us an unrestricted, perpetual, royalty-free, irrevocable, fully paid-up, and worldwide license to reproduce, republish, modify, distribute, display, perform, transmit, sell, or otherwise use your Submissions for commercial or non-commercial purposes with no compensation to you."
+  ]
+ },
+ "MLH": {
+  "url": "https://www.mlh.com/terms",
+  "hits": [
+   "You may not modify, publish, transmit, participate in the transfer or sale of, reproduce, create derivative works of, distribute, publicly perform, publicly display, or in any way exploit any of the materials or Content on our Site in whole or in part, other that as necessary for your own personal non-commercial use, without our written consent."
+  ]
+ },
+ "HackerEarth": {
+  "url": "https://www.hackerearth.com/terms-of-service/",
+  "hits": [
+   "“Error(s)” means any verifiable and reproducible failure or inability of the Software to perform any material functions set forth in the Documentation due to any programming defect in the Software, when used by the User as specified under the Terms of Service or the Documentation by the Company.",
+   "Your account will be automatically created by participating in any of the HackerEarth promotional event or giving assent to any activity that requires an account on HackerEarth.",
+   "RESPONSIBILITIES OF AN USER Insofar as it relates to the Subscription, User will not and to the extent possible not permit any third party to: copy, adapt, reverse engineer, decompile, disassemble or otherwise attempt to discover or reproduce the source code, object code or underlying structure, ideas or algorithms of the Software (provided that reverse engineering is prohibited only to the extent such prohibition is not contrary to applicable law);",
+   "You do not have the rights to use, reproduce, create derivative works of, distribute, publicly perform or publicly display any content that does not belong to You, other than viewing of content or the associated Challenge reports or Resulting Data on or through the Service."
+  ]
+ },
+ "lablab": {
+  "url": "https://lablab.ai/terms-of-use",
+  "hits": [
+   "Feb 28 – Mar 2, 2025 2,128 joined Ended Generative AI Hackathon with IBM Granite A 48-hour online hackathon with IBM on building generative AI solutions with IBM Granite models that automate workflows and make business operations more efficient, solo or in teams, for a $10,000 prize pool.",
+   "Feb 14 – 16, 2025 1,550 joined Ended AIstronauts: Space Agents on a mission A two-day online hackathon from 7 to 9 February 2025 on building AI agents for space exploration, from automating mission operations to opening up space data, solo or in teams, where the top teams won a fast-track interview for the lablab NEXT accelerator."
+  ]
+ },
+ "TAIKAI": {
+  "url": "https://taikai.network/terms",
+  "hits": [
+   "Specifically, you authorize us to display, distribute, publish, reproduce, represent, adapt, use and translate any Content you provide, and to broadcast it via the Website and any other communication protocol and to share it with the public, Community and Organizations.",
+   "Notably, you are prohibited from: Reproducing, adapting, distributing, publicly representing and disseminating the Website, the Challenges and the content of the Website;",
+   "Extracting or attempting to extract (notably using data mining robots or any other similar data collection tool) a substantial part of the data of the Website;",
+   "Framing or utilizing framing techniques to enclose any trademark, logo, or other proprietary information (including Challenge descriptions, images, text, page layout, or form);",
+   "We can also change the URL of the Website and when we do so you will be automatically redirected to the new URL for a reasonable period."
+  ]
+ },
+ "HackQuest": {
+  "url": "https://www.hackquest.io/terms-of-service",
+  "hits": [
+   "Engaging in automated scraping, data mining, or sybil account creation to artificially inflate participation metrics or manipulate campaign outcomes."
+  ]
+ },
+ "Hack Club API": {
+  "url": "https://hackathons.hackclub.com/api",
+  "hits": []
+ }
+}

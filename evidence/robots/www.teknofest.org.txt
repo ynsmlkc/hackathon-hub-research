@@ -1,0 +1,10 @@
+User-agent: *
+
+
+Disallow: /en/super/*
+Disallow: /tr/super/*
+Disallow: /super/*
+Disallow: */competition_report_detail/*
+
+Sitemap: https://teknofest.org/en/sitemap.xml
+Sitemap: https://teknofest.org/tr/sitemap.xml

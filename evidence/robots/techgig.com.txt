@@ -1,0 +1,43 @@
+User-agent: *
+Allow: /
+Disallow: /web/Themes/Release/templates/
+Disallow: /l.php*
+Disallow: /pl.php*
+Disallow: /7176/
+Disallow: /web/Themes/Beta/
+Disallow: /opt/
+Disallow: *//
+Disallow: /whatsapp://*
+Disallow: /*unsubscribelink
+Disallow: /search/*
+Disallow: /news/topics/*
+Disallow: /news/topic/*
+Disallow: /sport-brand-stories
+Disallow: /ajax_files/*
+Disallow: /tag/*/photos
+Disallow: /tag/*/videos
+Disallow: /tag/*/blogs
+Disallow: /tag/*/news
+Disallow: /subscription_strip.php
+Disallow: /event-schema.php*
+
+User-agent: Googlebot-News
+Disallow: /jobs/
+Disallow: /widget/
+Disallow: /etanalytics/
+Disallow: /event-schema/
+
+User-agent: Meta-ExternalAgent
+Disallow: /
+
+Sitemap: https://techgig.com/files/sitemaps/techmonk_sitemap_index.xml
+Sitemap: https://techgig.com/jcms-sitemaps/techmonk/48hours/sitemap-48hours.xml
+#Sitemap: https://techgig.com/files/sitemaps/techmonk_sitemap_weekly.xml
+Sitemap: https://techgig.com/jcms-sitemaps/techmonk/monthly/sitemap-index.xml
+Sitemap: https://techgig.com/jcms-sitemaps/techmonk/monthly-video/sitemap-index.xml
+Sitemap: https://techgig.com/files/sitemaps/techmonk_sitemap_videos.xml
+Sitemap: https://techgig.com/files/sitemaps/techmonk_sitemap_microsite_events.xml
+Sitemap: https://techgig.com/files/sitemaps/techmonk_sitemap_categories.xml
+Sitemap: https://techgig.com/files/sitemaps/techmonk_sitemap_webcast.xml
+Sitemap: https://techgig.com/files/sitemaps/techmonk_sitemap_contest.xml
+

@@ -1,0 +1,51 @@
+id,name,status,http,ms,bytes,detail
+devpost,Devpost,skipped,,,,terms prohibit automation
+devfolio,Devfolio,no probe,,,,"POST/GraphQL, templated URL or page-only source"
+dorahacks,DoraHacks,skipped,,,,terms behind bot protection
+unstop,Unstop,skipped,,,,robots.txt disallows the path
+hackerearth,HackerEarth,up,200,1405,24716,shape ok
+hack2skill,Hack2skill,up,200,1166,70635,shape ok
+commudle,Commudle,up,200,867,10429,shape ok
+devnovate,Devnovate,up,200,14391,1123451,shape ok
+akindo,AKINDO,up,200,876,30471,shape ok
+hackclub,Hack Club Hackathons,up,200,1481,17251,shape ok
+encode,Encode Club,no probe,,,,"POST/GraphQL, templated URL or page-only source"
+ethglobal,ETHGlobal,no probe,,,,"POST/GraphQL, templated URL or page-only source"
+taikai,TAIKAI,no probe,,,,"POST/GraphQL, templated URL or page-only source"
+hackquest,HackQuest,no probe,,,,"POST/GraphQL, templated URL or page-only source"
+mlh,Major League Hacking,up,200,1039,250352,shape ok
+lablab,lablab.ai,up,200,771,325104,shape ok
+gdg,Google Developer Groups,no probe,,,,"POST/GraphQL, templated URL or page-only source"
+hackerrank,HackerRank,skipped,,,,robots.txt disallows the path
+hackster,Hackster.io,up,200,1242,86531,shape ok
+reskilll,Reskilll,up,200,1794,543547,shape ok
+techgig,TechGig,up,200,286,26228,shape ok
+whereuelevate,WhereUElevate,up,200,928,24613,shape ok
+angelhack,AngelHack,up,200,392,325197,shape ok
+hackathoncom,Hackathon.com (BeMyApp),up,200,851,327660,shape ok
+luma_discover,Luma (Discover),up,200,580,203355,shape ok
+luma_official,Luma (official API),no probe,,,,"POST/GraphQL, templated URL or page-only source"
+luma_ical,Luma calendar feeds,no probe,,,,"POST/GraphQL, templated URL or page-only source"
+kaggle_internal,Kaggle (site endpoint),no probe,,,,"POST/GraphQL, templated URL or page-only source"
+kaggle_official,Kaggle (official API),skipped,,,,needs a key or account
+zindi,Zindi,up,200,350,3267,shape ok
+drivendata,DrivenData,up,200,2079,304334,shape ok
+superteam,Superteam Earn,up,200,1818,5015,shape ok
+gitcoin,Gitcoin,down,404,600,0,HTTP 404
+github_search,GitHub Search API,up,200,570,5482,shape ok
+reddit,Reddit,down,404,314,0,HTTP 404
+x_nitter,X via Nitter mirrors,down,0,5,0,URLError: <urlopen error [Errno 61] Connection refused>
+telegram_public,Telegram public channels,no probe,,,,"POST/GraphQL, templated URL or page-only source"
+agg_hackevents,Hack Events API + MCP,up,200,1239,2190,shape ok
+agg_hackmash,Hackmash API,up,200,537,1185,shape ok
+agg_hackathons_ics,hackathons-ics feed,up,200,374,94603,shape ok
+agg_brabble,Brabble RSS,up,200,2789,45273,shape ok
+agg_radar,Hackathon Radar API + MCP,no probe,,,,"POST/GraphQL, templated URL or page-only source"
+tr_coderspace,Coderspace,up,200,632,208482,shape ok
+tr_techcareer,Techcareer.net,up,200,482,279686,shape ok
+tr_patika,Patika.dev,no probe,,,,"POST/GraphQL, templated URL or page-only source"
+tr_bilisimvadisi,Bilişim Vadisi,up,200,8119,403868,shape ok
+tr_teknofest,TEKNOFEST,up,200,1387,1248475,shape ok
+tr_kommunity,Kommunity,up,200,320,16111,shape ok
+tr_luma_istanbul,Luma Istanbul,no probe,,,,"POST/GraphQL, templated URL or page-only source"
+tr_eventbrite,Eventbrite Turkey,no probe,,,,"POST/GraphQL, templated URL or page-only source"

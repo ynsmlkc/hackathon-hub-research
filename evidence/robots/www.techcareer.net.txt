@@ -1,0 +1,23 @@
+# *
+User-agent: *
+Disallow: */clkn/*
+Disallow: */clkg/*
+Disallow: *?lpt=*
+
+# Host
+Host: https://www.techcareer.net
+
+# Sitemaps
+Sitemap: https://www.techcareer.net/sitemap.xml
+Sitemap: https://www.techcareer.net/sitemap-events.xml
+Sitemap: https://www.techcareer.net/sitemap-jobs.xml
+Sitemap: https://www.techcareer.net/sitemap-blog.xml
+Sitemap: https://www.techcareer.net/sitemap-career-guide.xml
+Sitemap: https://www.techcareer.net/sitemap-courses.xml
+Sitemap: https://www.techcareer.net/sitemap-dictionary.xml
+Sitemap: https://www.techcareer.net/sitemap-quizzes.xml
+Sitemap: https://www.techcareer.net/sitemap-interview.xml
+Sitemap: https://www.techcareer.net/sitemap-university-base-scores.xml
+Sitemap: https://www.techcareer.net/sitemap-companies.xml
+Sitemap: https://www.techcareer.net/sitemap-cv-samples.xml
+Sitemap: https://www.techcareer.net/sitemap-yapay-zeka-egitimleri.xml

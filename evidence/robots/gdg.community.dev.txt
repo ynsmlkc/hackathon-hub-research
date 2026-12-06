@@ -1,0 +1,223 @@
+User-agent: *
+Disallow: /health/
+Disallow: /accounts/
+Disallow: /api/
+Disallow: /newsletter/
+Disallow: /gql/
+Disallow: /triggers/
+Disallow: /u/
+Disallow: /viewserver-health/
+Crawl-delay: 2
+
+User-agent: GPTBot
+Disallow: /health/
+Disallow: /accounts/
+Disallow: /api/
+Disallow: /newsletter/
+Disallow: /gql/
+Disallow: /triggers/
+Disallow: /u/
+Disallow: /viewserver-health/
+Crawl-delay: 2
+
+User-agent: ChatGPT-User
+Disallow: /health/
+Disallow: /accounts/
+Disallow: /api/
+Disallow: /newsletter/
+Disallow: /gql/
+Disallow: /triggers/
+Disallow: /u/
+Disallow: /viewserver-health/
+Crawl-delay: 2
+
+User-agent: ClaudeBot
+Disallow: /health/
+Disallow: /accounts/
+Disallow: /api/
+Disallow: /newsletter/
+Disallow: /gql/
+Disallow: /triggers/
+Disallow: /u/
+Disallow: /viewserver-health/
+Crawl-delay: 2
+
+User-agent: anthropic-ai
+Disallow: /health/
+Disallow: /accounts/
+Disallow: /api/
+Disallow: /newsletter/
+Disallow: /gql/
+Disallow: /triggers/
+Disallow: /u/
+Disallow: /viewserver-health/
+Crawl-delay: 2
+
+User-agent: Claude-Web
+Disallow: /health/
+Disallow: /accounts/
+Disallow: /api/
+Disallow: /newsletter/
+Disallow: /gql/
+Disallow: /triggers/
+Disallow: /u/
+Disallow: /viewserver-health/
+Crawl-delay: 2
+
+User-agent: PerplexityBot
+Disallow: /health/
+Disallow: /accounts/
+Disallow: /api/
+Disallow: /newsletter/
+Disallow: /gql/
+Disallow: /triggers/
+Disallow: /u/
+Disallow: /viewserver-health/
+Crawl-delay: 2
+
+User-agent: Google-Extended
+Disallow: /health/
+Disallow: /accounts/
+Disallow: /api/
+Disallow: /newsletter/
+Disallow: /gql/
+Disallow: /triggers/
+Disallow: /u/
+Disallow: /viewserver-health/
+Crawl-delay: 2
+
+User-agent: FacebookBot
+Disallow: /health/
+Disallow: /accounts/
+Disallow: /api/
+Disallow: /newsletter/
+Disallow: /gql/
+Disallow: /triggers/
+Disallow: /u/
+Disallow: /viewserver-health/
+Crawl-delay: 2
+
+User-agent: Meta-ExternalAgent
+Disallow: /health/
+Disallow: /accounts/
+Disallow: /api/
+Disallow: /newsletter/
+Disallow: /gql/
+Disallow: /triggers/
+Disallow: /u/
+Disallow: /viewserver-health/
+Crawl-delay: 2
+
+User-agent: Amazonbot
+Disallow: /health/
+Disallow: /accounts/
+Disallow: /api/
+Disallow: /newsletter/
+Disallow: /gql/
+Disallow: /triggers/
+Disallow: /u/
+Disallow: /viewserver-health/
+Crawl-delay: 2
+
+User-agent: Applebot-Extended
+Disallow: /health/
+Disallow: /accounts/
+Disallow: /api/
+Disallow: /newsletter/
+Disallow: /gql/
+Disallow: /triggers/
+Disallow: /u/
+Disallow: /viewserver-health/
+Crawl-delay: 2
+
+User-agent: cohere-ai
+Disallow: /health/
+Disallow: /accounts/
+Disallow: /api/
+Disallow: /newsletter/
+Disallow: /gql/
+Disallow: /triggers/
+Disallow: /u/
+Disallow: /viewserver-health/
+Crawl-delay: 2
+
+User-agent: AI2Bot
+Disallow: /health/
+Disallow: /accounts/
+Disallow: /api/
+Disallow: /newsletter/
+Disallow: /gql/
+Disallow: /triggers/
+Disallow: /u/
+Disallow: /viewserver-health/
+Crawl-delay: 2
+
+User-agent: Diffbot
+Disallow: /health/
+Disallow: /accounts/
+Disallow: /api/
+Disallow: /newsletter/
+Disallow: /gql/
+Disallow: /triggers/
+Disallow: /u/
+Disallow: /viewserver-health/
+Crawl-delay: 2
+
+User-agent: CCBot
+Disallow: /health/
+Disallow: /accounts/
+Disallow: /api/
+Disallow: /newsletter/
+Disallow: /gql/
+Disallow: /triggers/
+Disallow: /u/
+Disallow: /viewserver-health/
+Crawl-delay: 2
+
+User-agent: Bytespider
+Disallow: /health/
+Disallow: /accounts/
+Disallow: /api/
+Disallow: /newsletter/
+Disallow: /gql/
+Disallow: /triggers/
+Disallow: /u/
+Disallow: /viewserver-health/
+Crawl-delay: 2
+
+User-agent: YouBot
+Disallow: /health/
+Disallow: /accounts/
+Disallow: /api/
+Disallow: /newsletter/
+Disallow: /gql/
+Disallow: /triggers/
+Disallow: /u/
+Disallow: /viewserver-health/
+Crawl-delay: 2
+
+User-agent: NeevaBot
+Disallow: /health/
+Disallow: /accounts/
+Disallow: /api/
+Disallow: /newsletter/
+Disallow: /gql/
+Disallow: /triggers/
+Disallow: /u/
+Disallow: /viewserver-health/
+Crawl-delay: 2
+
+User-agent: friendly-web-spider
+Disallow: /health/
+Disallow: /accounts/
+Disallow: /api/
+Disallow: /newsletter/
+Disallow: /gql/
+Disallow: /triggers/
+Disallow: /u/
+Disallow: /viewserver-health/
+Crawl-delay: 2
+
+Host: gdg.community.dev
+Sitemap: https://gdg.community.dev/sitemap.xml
+

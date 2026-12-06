@@ -1,0 +1,9 @@
+# START YOAST BLOCK
+# ---------------------------
+User-agent: *
+Disallow:
+
+Sitemap: https://bilisimvadisi.com.tr/sitemap_index.xml
+Sitemap: https://bilisimvadisi.com.tr/en/sitemap_index.xml
+# ---------------------------
+# END YOAST BLOCK
