@@ -27,7 +27,7 @@ All observations were made between 2026-12-02 and 2026-12-06. Sites change; re-r
 ## Known limitations
 
 - Closed-source hubs: we know their sources (they state them) but not their per-source method.
-- Terms were read automatically and checked by hand for the quoted clauses; pages rendered only by JavaScript (Unstop, Kaggle, Hack2skill) could not be read this way and are marked `not_checked`.
+- Terms were read automatically and checked by hand for the quoted clauses. Pages rendered only by JavaScript (Unstop, Kaggle, Hack2skill) were rendered with headless Chrome (`--dump-dom`) and read the same way. Unstop's terms live at `/legal/terms-of-use`, a route found in its JS bundle.
 - The coverage reference set is the union of seven hubs on one day (see report 5 for its biases).
 - Business models are inferred from public pages; no hub publishes revenue.
 - "Durability" of methods is a judgement from how each method breaks, not a measurement.

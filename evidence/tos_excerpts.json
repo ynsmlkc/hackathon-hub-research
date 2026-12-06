@@ -62,5 +62,24 @@
  "Hack Club API": {
   "url": "https://hackathons.hackclub.com/api",
   "hits": []
+ },
+ "Kaggle": {
+  "url": "https://www.kaggle.com/terms",
+  "checked": "2026-12-06, headless Chrome",
+  "hits": [
+   "[You may not use the Services in a manner that] “Crawls,” “scrapes,” or “spiders” any page, data, or portion of or relating to the Services or Content (through use of manual or automated means); Copies or stores any significant portion of the Content;"
+  ]
+ },
+ "Unstop": {
+  "url": "https://unstop.com/legal/terms-of-use",
+  "checked": "2026-12-06, headless Chrome",
+  "hits": [],
+  "note": "No clause on scraping, crawling or automated access found. robots.txt still disallows /api/*."
+ },
+ "Hack2skill": {
+  "url": "https://hack2skill.com/legacy/tnc",
+  "checked": "2026-12-06, headless Chrome",
+  "hits": [],
+  "note": "The site's footer 'Terms of Service' link leads to hackathon participation rules; no clause on automated access."
  }
 }

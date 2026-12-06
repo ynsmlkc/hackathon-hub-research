@@ -54,10 +54,10 @@
   "method": "hidden_json",
   "auth": "none",
   "robots_txt": "disallows /api/* for all agents",
-  "terms_on_automation": "not_checked",
+  "terms_on_automation": "no_clause_found",
   "used_by": "Hackmash; 0xarchit/hackathon-api; Brabble; Hacko; Hackathon Radar",
-  "evidence": "code (0xarchit fetcher/unstop.go, hackmash/sources/unstop.py); our GET returned 200 JSON; robots.txt",
-  "notes": "Largest single platform in the coverage snapshot (228 of 714 events)."
+  "evidence": "code (0xarchit fetcher/unstop.go, hackmash/sources/unstop.py); our GET returned 200 JSON; robots.txt; terms at unstop.com/legal/terms-of-use (JS-rendered, read with headless Chrome)",
+  "notes": "Largest single platform in the coverage snapshot (228 of 714 events). Terms have no scraping clause, but robots.txt disallows the API path."
  },
  {
   "id": "hackerearth",
@@ -84,10 +84,10 @@
   "method": "hidden_json",
   "auth": "none",
   "robots_txt": "allows the path (dashboards disallowed)",
-  "terms_on_automation": "not_checked",
+  "terms_on_automation": "no_clause_found",
   "used_by": "Hackmash; 0xarchit/hackathon-api (vision.hack2skill.com)",
-  "evidence": "code",
-  "notes": ""
+  "evidence": "code; footer 'Terms of Service' (hack2skill.com/legacy/tnc, read with headless Chrome)",
+  "notes": "The footer's Terms of Service link leads to hackathon participation rules; no clause on automated access."
  },
  {
   "id": "commudle",
@@ -414,10 +414,10 @@
   "method": "hidden_json",
   "auth": "XSRF cookie from the listing page",
   "robots_txt": "no robots.txt served",
-  "terms_on_automation": "not_checked",
+  "terms_on_automation": "prohibits_automation",
   "used_by": "Hackmash; EntrantHub; HackList; Brabble",
-  "evidence": "code",
-  "notes": ""
+  "evidence": "code; kaggle.com/terms (read with headless Chrome)",
+  "notes": "Terms forbid crawling, scraping or spidering the Services and storing a significant portion of the Content; use the official API instead."
  },
  {
   "id": "kaggle_official",

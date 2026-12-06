@@ -54,7 +54,7 @@ Two more inputs are not automated: **organiser forms** ("List my opportunity", "
 | MLH | season page JSON in `data-page` | embedded JSON | 0xarchit parses HTML instead |
 | ETHGlobal | RSC payload on `/events` | embedded JSON / HTML | No API; future event pages answer HTTP 500 while streaming data |
 | HackerEarth | `/api/community/challenges/compete/` | hidden JSON | |
-| Kaggle | `/api/i/competitions.CompetitionService/ListCompetitions` + XSRF cookie | hidden JSON | The official API needs a free key; no hub uses it |
+| Kaggle | `/api/i/competitions.CompetitionService/ListCompetitions` + XSRF cookie | hidden JSON | Kaggle's terms forbid scraping; the official API needs a free key and no hub uses it |
 | Encode Club | Supabase REST with the site's public anon key | Supabase REST | |
 | TAIKAI / HackQuest | GraphQL | hidden GraphQL | Both terms restrict automated extraction |
 | Hack Club | `/api/events/upcoming` | **official API** | Free, documented, credit required |
