@@ -29,6 +29,7 @@ Observations were made 2026-12-02 → 2026-12-06. Every number can be reproduced
 | 6 | [Terms and robots.txt](report/06-terms-and-robots.md) | What platforms allow |
 | 7 | [Turkey](report/07-turkey.md) | Turkish sources nobody aggregates |
 | 8 | [Recommendations](report/08-recommendations.md) | What to build, in what order |
+| 9 | [How restricted platforms are read](report/09-restricted-platforms-technical.md) | Exact endpoints, requests and quirks hubs use for Devpost, Kaggle, TAIKAI, Unstop, HackerRank, Luma, DoraHacks |
 | – | [Methodology](report/methodology.md) | How each claim was checked, limitations |
 
 ## Repository layout
