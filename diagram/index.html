@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hackathon Hub Map</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: technical explainer for a student team, dense and ordered
+   IDEA an atlas plate of the data plumbing: sources on the left, the cron machine in the middle, outlets on the right
+   PICTURE the pipeline drawn large, then one tree per system (web app -> channel -> source -> method)
+   COLOUR deep sea ground, sky ink, one colour per method, signal pink only for the social-channel gap
+   TYPE Hanken Grotesk 300 large titles + Hanken Grotesk text, system mono for request examples
+   LAYOUT finding + figures across the top, pipeline full width, then two-column bands; one column under 600px */
+:root{color-scheme:dark;--bg:#0a2540;--panel:#0f2f50;--panel2:#123659;--ink:#eef6ff;--soft:#a9c3dc;--sky:#8fd3ff;--pink:#ff5c8a;--line:rgba(143,211,255,.22);--line2:rgba(143,211,255,.38)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--sky)}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-weight:300;font-size:clamp(34px,4.6vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0 0 14px;text-wrap:balance;max-width:20ch}
+h2{font-weight:600;font-size:clamp(24px,2.6vw,32px);line-height:1.1;letter-spacing:-.01em;margin:0 0 10px;text-wrap:balance}
+h3{font-size:17px;margin:0}
+p{margin:0 0 12px;max-width:70ch}
+.lead{font-size:18px;color:var(--soft);max-width:62ch}
+.lead b{color:var(--ink)}
+.nav{display:flex;gap:18px;flex-wrap:wrap;margin:0 0 26px;font-size:14px}
+.nav a{text-decoration:none;color:var(--soft)}
+.nav a:hover{color:var(--sky)}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:1px;background:var(--line);border-block:1px solid var(--line);margin:26px 0 30px}
+.figs div{background:var(--bg);padding:14px 16px 14px 0}
+.figs b{display:block;font-weight:300;font-size:clamp(30px,3.6vw,44px);line-height:1;white-space:nowrap}
+.figs .hot b{color:var(--pink)}
+.figs span{font-size:14px;color:var(--soft)}
+.scroll{overflow-x:auto}
+#pipe svg{display:block}
+#pipe text{font-family:"Hanken Grotesk",system-ui,sans-serif;fill:var(--ink);font-size:13px}
+#pipe .hd{fill:var(--sky);font-size:12px;font-weight:600}
+#pipe .sub{fill:var(--soft);font-size:12px}
+#pipe .t{font-weight:700}
+#pipe .bx{fill:var(--panel);stroke:var(--line2)}
+#pipe .core{fill:var(--panel2);stroke:var(--sky)}
+#pipe .gap{fill:rgba(255,92,138,.08);stroke:var(--pink);stroke-dasharray:5 4}
+#pipe .ed{fill:none;stroke:var(--sky);stroke-width:1.4}
+#pipe .ed2{fill:none;stroke:var(--pink);stroke-width:1.4;stroke-dasharray:5 4}
+#pipe .pk{fill:var(--pink)}
+#pipe .lb{fill:var(--sky);font-size:12px}
+figcaption{font-size:14px;color:var(--soft);margin-top:10px;max-width:80ch}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+.alt{background:#0c2b4a;border-block:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 10px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--soft);font-weight:600}
+td.zero{color:var(--pink);font-weight:700;white-space:nowrap}
+td.one{color:var(--sky);font-weight:700;white-space:nowrap}
+.tl{position:relative;height:118px;margin:18px 0 6px;border-top:2px solid var(--line2)}
+.tk{position:absolute;top:-7px;width:2px;height:12px;background:var(--sky);transform:translateX(-1px)}
+.tk span{position:absolute;top:16px;left:50%;transform:translateX(-50%);font-size:13px;color:var(--soft);white-space:nowrap}
+.tk.run{height:16px;top:-9px;width:4px;border-radius:2px}
+.ev{position:absolute;top:-8px;width:14px;height:14px;border-radius:50%;background:var(--pink);transform:translateX(-7px)}
+.evl{position:absolute;top:44px;font-size:13px;white-space:nowrap}
+.dl{position:absolute;top:-2px;height:4px;background:var(--pink);opacity:.55}
+.tl-note{font-size:14px;color:var(--soft)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin:14px 0 16px;font-size:14px;color:var(--soft)}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--c);flex:none}
+.dot.unk{background:transparent;border:1.5px dashed var(--soft)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+.filters button{font:inherit;font-size:14px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line2);background:transparent;color:var(--ink);cursor:pointer}
+.filters button:hover{border-color:var(--sky)}
+.filters button:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+.filters button[aria-pressed=true]{background:var(--sky);color:#0a2540;border-color:var(--sky);font-weight:600}
+.filters button.soc[aria-pressed=true]{background:var(--pink);border-color:var(--pink)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.sys{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px 18px 14px;transition:opacity .2s}
+.sys.dim{opacity:.22}
+.root{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline}
+.root h3 a{color:var(--ink);text-decoration:none}
+.root h3 a:hover{color:var(--sky)}
+.tag{font-size:12px;padding:2px 8px;border-radius:4px;border:1px solid var(--line2);color:var(--soft);white-space:nowrap}
+.tag.kod{border-color:var(--sky);color:var(--sky)}
+.meta{font-size:14px;color:var(--soft);margin:4px 0 0}
+.tree{list-style:none;margin:12px 0 0 6px;padding:0;border-left:1px solid var(--line2)}
+.tree>li{position:relative;padding:7px 0 7px 18px}
+.tree>li::before{content:"";position:absolute;left:0;top:19px;width:12px;border-top:1px solid var(--line2)}
+.ch{font-size:14px;font-weight:600;color:var(--sky);display:block;margin-bottom:5px}
+.ch.out{color:var(--soft)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;background:rgba(143,211,255,.07);font-size:13px;line-height:1.4}
+.chip.o{background:transparent;border:1px solid var(--line2)}
+.chip.s{border-color:var(--pink);color:#ffd0dd}
+.methods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.m{background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--c);border-radius:10px;padding:18px}
+.m h3{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
+.m h3 small{font-weight:400;font-size:13px;color:var(--soft);white-space:nowrap}
+.m p{font-size:15px;margin:8px 0}
+.m .who{font-size:14px;color:var(--soft)}
+.meter{display:flex;gap:3px;margin:10px 0 2px}
+.meter i{flex:1;height:6px;border-radius:2px;background:rgba(143,211,255,.15)}
+.meter i.on{background:var(--c)}
+.mlab{font-size:13px;color:var(--soft)}
+pre{margin:10px 0 0;padding:12px;border-radius:6px;background:#071c31;border:1px solid var(--line);font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;color:#d6ecff;white-space:pre}
+.call{background:var(--panel2);border:1px solid var(--sky);border-radius:10px;padding:18px 20px;margin-top:16px}
+.call h3{margin-bottom:6px}
+.src{columns:2;column-gap:40px;font-size:14px;padding-left:18px}
+.src li{margin-bottom:6px;break-inside:avoid}
+.note{font-size:14px;color:var(--soft)}
+@media(max-width:900px){.grid,.methods{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.two{grid-template-columns:minmax(0,1fr)}.src{columns:1}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:7px 6px 7px 0}.lead{font-size:16px}}
+@media(prefers-reduced-motion:reduce){.sys{transition:none}}
+</style>
+</head>
+<body>
+
+<section class="band">
+<div class="wrap">
+<nav class="nav" aria-label="Sections"><a href="#flow">Pipeline</a><a href="#social">Social channels</a><a href="#systems">Hub by hub</a><a href="#methods-s">Methods</a><a href="#sources">Sources</a></nav>
+<h1>Where hackathon hubs get their data, and how</h1>
+<p class="lead">Of 15 hubs, <b>none reads Telegram, Discord or LinkedIn, and the one that tries X gets nothing.</b> Every few hours a scheduled job (cron) calls the JSON endpoints that the platforms' own websites use. Social channels serve only as places to post what the hubs found.</p>
+<div class="figs">
+<div><b>15</b><span>hubs studied, 6 read in code</span></div>
+<div class="hot"><b>0</b><span>read Telegram, Discord or LinkedIn; X attempts return nothing</span></div>
+<div><b>1</b><span>reads Reddit (a weekly Telegram bot)</span></div>
+<div><b>4–24 h</b><span>delay before an announcement shows up on a hub</span></div>
+</div>
+<figure id="flow" style="margin:0">
+<div class="scroll" id="pipe"><svg role="img" aria-label="Data flows from sources through cron-driven adapters into one schema, a database and the outputs. Nothing flows in from social channels."></svg></div>
+<figcaption>Every hub runs the same pipeline. Cron wakes up, one adapter per source fetches data its own way, results are converted to one schema, duplicates are merged and the database is updated. The website and bots read from that database. No arrow comes in from social channels.</figcaption>
+</figure>
+</div>
+</section>
+
+<section class="band alt" id="social">
+<div class="wrap two">
+<div>
+<h2>Social channels are outputs, not inputs</h2>
+<p>Of the five social channels our team covers, only Reddit is read by a hub. The rest are used to post listings.</p>
+<div class="scroll"><table>
+<thead><tr><th>Channel</th><th>Read by</th><th>Only posted to by</th></tr></thead>
+<tbody>
+<tr><td>X (Twitter)</td><td class="zero">1 tries, gets 0</td><td>HackTrack-EU (X bot)</td></tr>
+<tr><td>Telegram</td><td class="zero">None</td><td>HackList, HackTrack-EU, hackathon-aggregator</td></tr>
+<tr><td>Discord</td><td class="zero">None</td><td>Hackathon Radar (bot), HackTrack-EU</td></tr>
+<tr><td>LinkedIn</td><td class="zero">None</td><td>None</td></tr>
+<tr><td>Reddit</td><td class="one">1 bot</td><td>None</td></tr>
+</tbody></table></div>
+<p class="note" style="margin-top:12px">The X attempt goes through Nitter mirrors, all of which were down on 2026-12-06. Reddit RSS supplied 26 of the 54 items in that bot's last snapshot.</p>
+</div>
+<div>
+<h2>No constant crawling: a timer wakes the job</h2>
+<p>The collector does not run around the clock. Cron wakes it at set times, it asks each source once and goes back to sleep. Hackmash, for example, runs every 4 hours.</p>
+<div class="tl" id="tl" aria-label="Cron runs at 00:00, 04:00, 08:00, 12:00 and 16:00; an announcement at 09:30 appears only at 12:00"></div>
+<p class="tl-note">A hackathon opened on Devpost at 09:30 does not appear until the 12:00 run. A bot that catches the announcement on Telegram or X when it is posted gains those 2.5 hours.</p>
+</div>
+</div>
+</section>
+
+<section class="band" id="systems">
+<div class="wrap">
+<h2>Hub by hub</h2>
+<p>Each card shows the hub at the top, the channels it reads below it, and the sources under each channel. The dot colour says how a source is read. "Code verified" hubs were checked in their source code; the others are closed source, so their method cannot be seen.</p>
+<div class="legend" id="legend"></div>
+<div class="filters" id="filters" role="group" aria-label="Filter by channel"></div>
+<div class="grid" id="grid"></div>
+</div>
+</section>
+
+<section class="band alt" id="methods-s">
+<div class="wrap">
+<h2>Methods: API or scraping?</h2>
+<p>Six methods. The most common is the undocumented endpoint the platform's own site calls. Almost nobody uses an official API. The bar shows durability: the fuller it is, the less likely the method breaks when the platform redesigns its site.</p>
+<div class="methods" id="methods"></div>
+<div class="call">
+<h3>How do they connect to Luma?</h3>
+<p>Not through the official API. That API needs a Luma Plus subscription and a key scoped to one calendar you manage (docs.luma.com), so it cannot list other people's events. Hackmash and HackTrack-EU call the endpoints behind luma.com's Discover page instead:</p>
+<pre>GET https://api.lu.ma/discover/bootstrap-page
+    → about 90 featured cities
+GET https://api.lu.ma/discover/get-paginated-events
+    ?discover_place_api_id=&lt;city&gt;&amp;pagination_cursor=&lt;page&gt;
+    → that city's featured events
+→ keep titles that say "hackathon"</pre>
+<p style="margin-top:12px">HackTrack-EU uses the tech, ai and crypto categories instead of cities and keeps events inside Europe's coordinates. Hack Events subscribes to public iCal links of known community calendars. As Hackmash's own code notes, smaller events that Luma does not feature are missed.</p>
+</div>
+</div>
+</section>
+
+<section class="band" id="sources">
+<div class="wrap">
+<h2>Sources</h2>
+<p class="note">All opened 2–6 December 2026. Methods of open-source hubs come from their code; sources of the others from their own pages and page source. Full data: <a href="../data/sources.csv">data/sources.csv</a> and <a href="../data/hubs.csv">data/hubs.csv</a>.</p>
+<ul class="src">
+<li><a href="https://github.com/sushant-mishra-dtu/hackmash">Hackmash source</a> (backend/hackmash/sources)</li>
+<li><a href="https://github.com/lorenzopalaia/HackTrack-EU">HackTrack-EU source</a> (lib/parsers, lib/bots)</li>
+<li><a href="https://github.com/TerexitariusStomp/hackathons-ics">hackathons-ics source</a></li>
+<li><a href="https://github.com/0xarchit/hackathon-api">0xarchit/hackathon-api source</a></li>
+<li><a href="https://github.com/handyautomatization-commits/hackathon-aggregator">hackathon-aggregator source</a></li>
+<li><a href="https://github.com/baoliay2008/EntrantHub">EntrantHub source</a></li>
+<li><a href="https://www.hackathonradar.com/llms.txt">Hackathon Radar llms.txt</a> and <a href="https://www.hackathonradar.com/compare/platforms">platform list</a></li>
+<li><a href="https://hackodds-live.vercel.app/feeds">HackOdds feeds</a></li>
+<li><a href="https://www.hackevents.net/llms.txt">Hack Events llms.txt</a></li>
+<li><a href="https://hacklist.io/about">HackList</a>, <a href="https://brabble.ai">Brabble</a>, <a href="https://www.allhacks.xyz">AllHacks</a>, <a href="https://www.hacko.in">Hacko</a></li>
+<li><a href="https://hackamaps.com">Hackamaps</a> (JS bundle), <a href="https://www.hackathon.com">Hackathon.com</a></li>
+<li><a href="../README.md">Full report in this repository</a></li>
+</ul>
+</div>
+</section>
+
+<script>
+{
+const M={
+ api:{n:'Official API',c:'#ffffff',r:5,how:'A documented API, usually with a key. Changes are announced in advance.',ex:'GET https://api.github.com/search/repositories\n    ?q=topic:hackathon\n→ official GitHub Search API',rl:'Most durable'},
+ cal:{n:'Calendar (iCal)',c:'#7fe3c8',r:4,how:'Subscribe to an organiser\'s public calendar link. The format is a standard, so it rarely breaks.',ex:'GET https://…/calendar.ics\nBEGIN:VEVENT\nSUMMARY:AI Hackathon Zürich\nDTSTART:20261212T090000Z',rl:'Durable'},
+ json:{n:'Hidden JSON endpoint',c:'#8fd3ff',r:3,how:'The URL the site\'s own front end calls for data, found in the browser\'s network tab. No key. The platform can change it without notice.',ex:'GET https://devpost.com/api/hackathons\n    ?status[]=open&page=1\n→ {"hackathons":[{"id":31667,\n    "title":"Kiroween 2026", …}]}',rl:'Medium'},
+ gql:{n:'Hidden GraphQL',c:'#c9a7ff',r:3,how:'Same idea as a JSON endpoint, but one URL takes a query that selects the fields.',ex:'POST https://api.devfolio.co/v1/graphql\n{"query":"query ($offset:Int!,\n  $limit:Int!) { … hackathons … }"}',rl:'Medium'},
+ emb:{n:'Embedded JSON',c:'#ffd166',r:2,how:'Download the page but read the data block inside it, not the layout (Next.js data or schema.org JSON-LD).',ex:'<script data-page="app"\n        type="application/json">…<\/script>   (MLH)\n<script type="application/ld+json">\n  {"@type":"Event","startDate":…}   (lablab)',rl:'Medium–fragile'},
+ html:{n:'HTML scraping',c:'#ff9b73',r:1,how:'Parse the visible cards one by one (BeautifulSoup, goquery). Breaks as soon as the design changes.',ex:'soup.select("a[href^=\'/events/\']")\n→ title, date, city from each card\n  (ETHGlobal, AngelHack, DrivenData)',rl:'Fragile'},
+ rss:{n:'RSS feed',c:'#7fe3c8',r:4,how:'Standard feed.'},
+ dead:{n:'Broken source',c:'#ff5c8a',r:0,how:'Endpoint no longer answers.'},
+ form:{n:'Form or manual',c:'#b9c6d8',r:0,how:'An organiser submits a form or the team adds it by hand. Not automated.'},
+ agg:{n:'Another aggregator',c:'#e6f0fa',r:0,how:'A ready-made list taken from another hub\'s API or page.'},
+ unk:{n:'Method not visible',c:'',r:0,how:'Closed source: the source is known, how it is read is not.'}
+};
+const U=n=>n.map(x=>[x,'unk']);
+const S=[
+{n:'Hackmash',u:'https://hackmash.xyz',k:1,c:'every 4 h',d:'26 sources, one Python module each. Merges duplicates and shows "Also on".',i:[
+ ['Platforms',[['Devpost','json'],['Unstop','json'],['HackerEarth','json'],['DoraHacks','json'],['ETHGlobal','json'],['Hack2skill','json'],['Commudle','json'],['Devnovate','json'],['AKINDO','json'],['Hack Club','json'],['Encode Club','json'],['Devfolio','gql'],['HackQuest','gql'],['TAIKAI','gql'],['MLH','emb'],['lablab','emb'],['GDG','emb'],['HackerRank','emb'],['Hackster','emb'],['Reskilll','emb'],['AngelHack','html'],['Hackathon.com','html'],['TechGig','unk']]],
+ ['Luma · calendars',[['Luma (city pages)','json']]],
+ ['Competitions · bounties',[['Kaggle','json'],['Zindi','json'],['DrivenData','html']]]],o:['Website','Open API','iCal']},
+{n:'Hackathon Radar',u:'https://www.hackathonradar.com',k:0,c:'daily',d:'40+ platforms. Largest commercial hub; method not visible.',i:[
+ ['Platforms',U(['Devpost','MLH','Devfolio','DoraHacks','ETHGlobal','Unstop','TAIKAI','HackerEarth','HackerRank','Encode','lablab','HackQuest','Hack Club','AngelHack','Junction','Superteam','Colosseum','AKINDO','Commudle','Hack2skill','OpenHackathons'])],
+ ['Luma · calendars',U(['Luma','Eventbrite'])],['Competitions · bounties',U(['Kaggle'])],
+ ['Organiser',[['"Request a source" and featured-listing form','form']]]],o:['Website','API · MCP','Webhook','Discord bot','Email alerts','Google Sheets']},
+{n:'HackList',u:'https://hacklist.io',k:0,c:'5-min cache',d:'AI and Web3; also lists bug bounties and grants.',i:[
+ ['Platforms',U(['Devpost','DoraHacks','Unstop','Devfolio','lablab','HackQuest','Encode','Colosseum'])],
+ ['Luma · calendars',U(['Luma'])],
+ ['Competitions · bounties',U(['Kaggle','Superteam Earn','YesWeHack','Cantina','Sherlock','HackenProof','Foundation grant pages'])],
+ ['Organiser',[['"List my opportunity" form','form']]]],o:['Website','Telegram channel']},
+{n:'HackOdds',u:'https://hackodds-live.vercel.app',k:0,c:'',d:'6 feeds; notes that DoraHacks is behind bot protection.',i:[
+ ['Platforms',U(['Devpost','Devfolio','DoraHacks','HackQuest','OpenHack'])],
+ ['Another aggregator',[['HackList','agg']]]],o:['Website']},
+{n:'Hack Events',u:'https://www.hackevents.net',k:0,c:'twice daily',d:'Switzerland, Germany, Austria. Documents its sources in llms.txt.',i:[
+ ['Luma · calendars',[['Luma calendar feeds','cal'],['Meetup','cal'],['iCal calendars','cal'],['Partner feeds','cal']]],
+ ['Organiser',[['Event submission form','form'],['Manual research','form']]]],o:['Website','Open API · MCP','iCal','Email alerts']},
+{n:'HackTrack-EU',u:'https://github.com/lorenzopalaia/HackTrack-EU',k:1,c:'3× weekdays, 2× weekends',d:'Runs on GitHub Actions; posts new events with its own bots.',i:[
+ ['Luma · calendars',[['Luma (tech, ai, crypto; Europe)','json']]],
+ ['Platforms',[['lablab','unk']]]],o:['Website','Telegram bot','X bot','Discord']},
+{n:'hackathon-aggregator',u:'https://github.com/handyautomatization-commits/hackathon-aggregator',k:1,c:'weekly, Monday',d:'Telegram bot. Summarises with DeepSeek, ranks by prize. Only hub that reads social channels.',i:[
+ ['Platforms',[['Devpost','json'],['DoraHacks','unk']]],
+ ['Competitions · bounties',[['Superteam Earn','json'],['Gitcoin','unk']]],
+ ['Social',[['Reddit RSS (6 subreddits)','rss'],['X via Nitter (all mirrors down)','dead']]],['GitHub',[['GitHub Search API','api']]]],o:['Telegram channel']},
+{n:'hackathons-ics',u:'https://github.com/TerexitariusStomp/hackathons-ics',k:1,c:'4× daily',d:'Output is one subscribable calendar file.',i:[
+ ['Another aggregator',[['0xarchit/hackathon-api','agg']]],
+ ['Platforms',[['Encode Club','json'],['DoraHacks','emb'],['lablab','emb'],['ethstars','emb'],['ETHGlobal','html']]],
+ ['Organiser',[['Hand-kept list','form']]]],o:['iCal calendar']},
+{n:'0xarchit/hackathon-api',u:'https://github.com/0xarchit/hackathon-api',k:1,c:'',d:'Go, MIT licensed. Other projects build on it.',i:[
+ ['Platforms',[['Devpost','json'],['Unstop','json'],['HackerEarth','json'],['Hack2skill','json'],['Devnovate','json'],['WhereUElevate','json'],['Devfolio','emb'],['MLH','html'],['ReSkill','html']]]],o:['REST API']},
+{n:'EntrantHub',u:'https://entranthub.com',k:1,c:'scheduler (hourly)',d:'Scala + Kafka. Focused on contest platforms.',i:[
+ ['Platforms',U(['Devpost'])],
+ ['Competitions · bounties',U(['Kaggle','GSoC','Codeforces','LeetCode','AtCoder','CodeChef'])]],o:['Website']},
+{n:'Brabble',u:'https://brabble.ai',k:0,c:'daily',d:'Hackathons and case competitions; India-heavy.',i:[
+ ['Platforms',U(['Unstop','Devpost','Internshala','Devfolio','MLH','ETHGlobal','HackerEarth','Hack Club','DoraHacks','lablab'])],
+ ['Competitions · bounties',U(['Kaggle','Codeforces'])],
+ ['Organiser',[['Sponsored listings','form']]]],o:['Website','API','RSS','iCal']},
+{n:'AllHacks',u:'https://www.allhacks.xyz',k:0,c:'',d:'Web3-leaning.',i:[
+ ['Platforms',U(['Devfolio','MLH','ETHGlobal','DoraHacks','HackerEarth','Devpost','lablab','Encode','Hack Club','Colosseum'])]],o:['Website']},
+{n:'Hacko',u:'https://www.hacko.in',k:0,c:'',d:'India-focused, team forming.',i:[
+ ['Platforms',U(['Devpost','Unstop','Devfolio','MLH'])]],o:['Website']},
+{n:'Hackamaps',u:'https://hackamaps.com',k:0,c:'',d:'No automated collection; locations geocoded with Nominatim.',i:[
+ ['Organiser',[['User form','form']]]],o:['Website (map)']},
+{n:'Hackathon.com',u:'https://www.hackathon.com',k:0,c:'',d:'Showcase of the BeMyApp agency.',i:[
+ ['Organiser',[['BeMyApp\'s own events','form']]]],o:['Website','Email newsletter']}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SOC=/Telegram|X bot|Discord/;
+const dot=m=>m==='unk'?'<i class="dot unk"></i>':`<i class="dot" style="--c:${M[m].c}"></i>`;
+
+document.getElementById('legend').innerHTML=Object.keys(M).map(k=>`<span>${dot(k)}${esc(M[k].n)}</span>`).join('');
+
+const grid=document.getElementById('grid');
+grid.innerHTML=S.map((s,ix)=>`<article class="sys" data-ix="${ix}">
+<div class="root"><h3><a href="${esc(s.u)}">${esc(s.n)}</a></h3><span class="tag${s.k?' kod':''}">${s.k?'Code verified':'Site statements'}</span></div>
+<p class="meta">${s.c?'Refresh: '+esc(s.c)+'. ':''}${esc(s.d)}</p>
+<ul class="tree">${s.i.map(([ch,it])=>`<li><span class="ch">${esc(ch)}</span><div class="chips">${it.map(([n,m])=>`<span class="chip" title="${esc(M[m].n)}">${dot(m)}${esc(n)}</span>`).join('')}</div></li>`).join('')}
+<li><span class="ch out">Publishes to</span><div class="chips">${s.o.map(o=>`<span class="chip o${SOC.test(o)?' s':''}">${esc(o)}</span>`).join('')}</div></li></ul>
+</article>`).join('');
+
+const F=[['All',null],['Platforms','Platforms'],['Luma · calendars','Luma · calendars'],['Competitions · bounties','Competitions · bounties'],['Organiser form','Organiser'],['Another aggregator','Another aggregator'],['Social (Reddit, X)','Social'],['Posts to X · Telegram · Discord','soc']];
+const fw=document.getElementById('filters');
+fw.innerHTML=F.map(([l,v],i)=>`<button type="button" id="f${i}" data-i="${i}" aria-pressed="${i===0}"${v==='soc'?' class="soc"':''}>${esc(l)}</button>`).join('');
+fw.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ const v=F[+b.dataset.i][1];
+ fw.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+ grid.querySelectorAll('.sys').forEach(el=>{
+  const s=S[+el.dataset.ix];
+  const ok=!v||(v==='soc'?s.o.some(o=>SOC.test(o)):s.i.some(([ch])=>ch===v));
+  el.classList.toggle('dim',!ok);
+ });
+});
+
+const cnt={};S.forEach(s=>s.i.forEach(([,it])=>it.forEach(([,m])=>{cnt[m]=(cnt[m]||0)+1})));
+const users=m=>S.filter(s=>s.i.some(([,it])=>it.some(([,x])=>x===m))).map(s=>s.n);
+document.getElementById('methods').innerHTML=['json','gql','emb','html','cal','api'].map(k=>{const m=M[k];return `<div class="m" style="--c:${m.c}">
+<h3>${esc(m.n)}<small>${cnt[k]||0} source links</small></h3>
+<div class="meter" aria-label="Durability ${m.r}/5">${[1,2,3,4,5].map(n=>`<i class="${n<=m.r?'on':''}"></i>`).join('')}</div><span class="mlab">${esc(m.rl)}</span>
+<p>${esc(m.how)}</p>
+<pre>${esc(m.ex)}</pre>
+<p class="who">Used by: ${esc(users(k).join(', '))}</p></div>`}).join('');
+
+const tl=document.getElementById('tl');const P=h=>(h/16*100).toFixed(2)+'%';
+tl.innerHTML=[0,4,8,12,16].map(h=>`<div class="tk run" style="left:${P(h)}"><span>${String(h).padStart(2,'0')}:00</span></div>`).join('')
+ +`<div class="dl" style="left:${P(9.5)};width:${(2.5/16*100).toFixed(2)}%"></div><div class="ev" style="left:${P(9.5)}"></div>`
+ +`<div class="evl" style="left:${P(5.2)};color:#ffd0dd">09:30 announced</div><div class="evl" style="left:${P(10.9)};top:70px;color:var(--sky)">12:00 on the hub</div>`;
+
+const fig=document.getElementById('pipe');const svg=fig.querySelector('svg');
+const B=(x,y,w,h,c,t,s)=>`<rect class="${c}" x="${x}" y="${y}" width="${w}" height="${h}" rx="7"/><text class="t" x="${x+11}" y="${y+21}">${t}</text>${s?`<text class="sub" x="${x+11}" y="${y+38}">${s}</text>`:''}`;
+const C=(x1,y1,x2,y2,c,mk)=>{const mx=(x1+x2)/2;return `<path class="${c}" d="M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2-2},${y2}"${mk?' marker-end="url(#ar)"':''}/>`};
+const draw=()=>{
+ const W=Math.max(fig.clientWidth,980),H=392,m=8,g=64,cw=(W-2*m-4*g)/5,X=i=>m+i*(cw+g);
+ let o=`<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8fd3ff"/></marker></defs>`;
+ ['Source','Fetch','Process','Store','Publish'].forEach((h,i)=>{o+=`<text class="hd" x="${X(i)}" y="16">${h}</text><line x1="${X(i)}" x2="${X(i)+cw}" y1="24" y2="24" stroke="rgba(143,211,255,.38)"/>`});
+ const src=[['Platforms','Devpost, Devfolio…'],['Luma · calendars','Luma, Meetup, iCal'],['Competitions · bounties','Kaggle, Superteam…'],['Organiser','submission forms']];
+ const aY=120,aH=200,aC=aY+aH/2;
+ src.forEach(([t,s],k)=>{const y=40+k*64;o+=B(X(0),y,cw,50,'bx',t,s);o+=C(X(0)+cw,y+25,X(1),aY+40+k*40,'ed',1)});
+ const py=40+4*64;o+=B(X(0),py,cw,50,'gap','Social channels','Telegram, Discord, X');
+ const ex=X(0)+cw+g*0.6;o+=`<line class="ed2" x1="${X(0)+cw}" y1="${py+25}" x2="${ex}" y2="${py+25}"/><path d="M${ex-5},${py+20} L${ex+5},${py+30} M${ex+5},${py+20} L${ex-5},${py+30}" stroke="#ff5c8a" stroke-width="2"/>`;
+ o+=`<text class="pk" x="${X(0)}" y="${py+70}">Read by almost</text><text class="pk" x="${X(0)}" y="${py+87}">no hub</text>`;
+ o+=B(X(1),40,cw,50,'core','Cron','every 4–24 h');
+ o+=`<line class="ed" x1="${X(1)+cw/2}" y1="90" x2="${X(1)+cw/2}" y2="${aY-2}" marker-end="url(#ar)"/><text class="lb" x="${X(1)+cw/2+8}" y="110">wakes</text>`;
+ o+=`<rect class="core" x="${X(1)}" y="${aY}" width="${cw}" height="${aH}" rx="7"/><text class="t" x="${X(1)+11}" y="${aY+24}">Adapters</text>`;
+ [['Hidden JSON','json'],['GraphQL','gql'],['Embedded JSON','emb'],['HTML scraping','html']].forEach(([t,k],j)=>{const y=aY+52+j*36;o+=`<circle cx="${X(1)+17}" cy="${y-4}" r="5" fill="${M[k].c}"/><text x="${X(1)+29}" y="${y}">${t}</text>`});
+ o+=`<text class="sub" x="${X(1)+11}" y="${aY+aH-14}">one per source</text>`;
+ o+=C(X(1)+cw,aC,X(2),aC,'ed',1)+`<text class="lb" x="${X(1)+cw+8}" y="${aC-8}">raw data</text>`;
+ o+=B(X(2),aC-30,cw,60,'bx','One schema','merge duplicates');
+ o+=C(X(2)+cw,aC,X(3),aC,'ed',1)+`<text class="lb" x="${X(2)+cw+12}" y="${aC-8}">writes</text>`;
+ o+=B(X(3),aC-30,cw,60,'bx','Database','one clean list');
+ const out=[['Website','list, filters','bx'],['API · MCP','other apps','bx'],['iCal calendar','subscriptions','bx'],['Social bot','posting only','gap']];
+ out.forEach(([t,s,c],k)=>{const y=102+k*62;o+=B(X(4),y,cw,50,c,t,s);o+=C(X(3)+cw,aC,X(4),y+25,'ed',1)});
+ svg.setAttribute('width',W);svg.setAttribute('height',H);svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=o;
+};
+const ro=new ResizeObserver(draw);ro.observe(fig);
+}
+</script>
+</body>
+</html>
